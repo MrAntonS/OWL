@@ -332,10 +332,10 @@ test('dataset scores table lists author claims after verified rows without sorti
   await expect(claimRow).toContainText('Convolutional Radio Modulation Recognition Networks');
   await expect(claimRow.getByText('0.9900', { exact: true })).toBeVisible();
   await expect(claimRow.getByText('Paper split differs from the release split.')).toBeVisible();
-  // The paper was reproduced by an open OWL run: its score shows in the
-  // claim row, clearly marked as an open run rather than a verified score.
-  await expect(claimRow.getByText('0.7700', { exact: true })).toBeVisible();
-  await expect(claimRow.getByText('Reproduced by OWL', { exact: true })).toBeVisible();
+  // Open/harness runs outside the OWL paper never fill a claim row: only the
+  // paper's own Table 5 runs count as OWL reproductions.
+  await expect(claimRow.getByText('0.7700', { exact: true })).toHaveCount(0);
+  await expect(claimRow.getByText('Not reproduced yet', { exact: true })).toBeVisible();
   // Every Scores row links to its paper page (#/papers/<id>), not off-site.
   await expect(table.getByRole('link', { name: /Convolutional Radio/ })).toHaveAttribute('href', '#/papers/1602.04105');
   await expect(page.getByText('2 scores verified · 1 claims · 1 linked papers', { exact: true })).toBeVisible();
@@ -343,7 +343,7 @@ test('dataset scores table lists author claims after verified rows without sorti
   assertNoClientErrors();
 });
 
-test('dataset page has no separate harness section; open runs surface through claim rows', async ({ page }) => {
+test('dataset page shows no harness runs outside the OWL paper', async ({ page }) => {
   const assertNoClientErrors = monitorClientErrors(page);
   await page.route('**/reproductions?*', async (route) => {
     await route.fulfill({
@@ -365,8 +365,7 @@ test('dataset page has no separate harness section; open runs surface through cl
   });
   await page.goto(fixtureUrl('populated', 'dataset/radio-kpi'));
 
-  // No separate harness table: an open run without a matching paper claim
-  // renders nowhere; matched runs surface inside their claim row instead.
+  // Harness runs outside the OWL paper render nowhere on the dataset page.
   await expect(page.getByRole('heading', { name: 'Harness-measured runs' })).toHaveCount(0);
   await expect(page.locator('.lb-table').getByText('Fixture Harness Attempt')).toHaveCount(0);
   assertNoClientErrors();
@@ -635,6 +634,34 @@ test('catalog-only dataset marks no prepared release and shows the no-release em
   await expect(releasePanel).toBeVisible();
   await expect(releasePanel).not.toContainText('70 / 15 / 15');
   await expect(releasePanel.getByRole('heading', { name: 'No immutable task release' })).toBeVisible();
+  assertNoClientErrors();
+});
+
+test('dataset cards mark datasets reproduced through OWL and filter on it', async ({ page }) => {
+  const assertNoClientErrors = monitorClientErrors(page);
+  await page.route('**/data/owl/papers.json', async (route) => {
+    await route.fulfill({
+      json: {
+        papers: {
+          P1: { id: 'P1', title: 'Reproduced paper', dataset: { slug: 'radio-kpi' }, reproduction: { score: 1 } },
+          P2: { id: 'P2', title: 'Claim-only paper', dataset: { slug: 'catalog-only' }, reproduction: null },
+        },
+      },
+    });
+  });
+  await page.goto(fixtureUrl('populated', 'datasets'));
+
+  const reproduced = page.locator('.tml-dataset-card').filter({ hasText: 'Metro LTE KPI Handover Dataset' });
+  const notReproduced = page.locator('.tml-dataset-card').filter({ hasText: 'Catalog-only Telecom Dataset' });
+  await expect(reproduced.getByText('Reproduced by OWL', { exact: true })).toBeVisible();
+  await expect(notReproduced.getByText('Reproduced by OWL', { exact: true })).toHaveCount(0);
+
+  await page.locator('#filter-reproduction').selectOption('owl');
+  await expect(reproduced).toBeVisible();
+  await expect(notReproduced).toHaveCount(0);
+  await page.locator('#filter-reproduction').selectOption('none');
+  await expect(reproduced).toHaveCount(0);
+  await expect(notReproduced).toBeVisible();
   assertNoClientErrors();
 });
 
