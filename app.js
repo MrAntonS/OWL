@@ -616,7 +616,7 @@
         metric: 'accuracy',
         claimed: 0.9,
         quote: 'when SNR is greater than 4 dB, the recognition accuracy of the proposed network is more than 90% under five trainings, covering the entire dataset',
-        splitNote: 'Paper threshold: above 90% past 4 dB. The paper\u2019s exact train/test partition is not recorded in the catalog; OWL evaluated 154k/33k/33k group-separated splits and per-SNR means at 6-18 dB.',
+        splitNote: 'Paper threshold: above 90% past 4 dB. The paper\u2019s exact train/test partition is not recorded in the catalog.',
         curatedFrom: 'paper PDF §4.3 via research server (nextg-06)',
         curatedAt: '2026-10-13'
       },
@@ -653,151 +653,10 @@
     ]
   };
 
-  // Static harness-measured reproduction records. These are NOT server-verified
-  // leaderboard scores: each carries its own provenance (harness, model,
-  // scorer, artifact hashes, evidence links) and renders under a distinct
-  // "Harness-measured" badge. Verified-score gating elsewhere is untouched.
-  var HARNESS_RUN_RECORDS = [
-    {
-      id: 'real-deepagents-mistralbsm-qwen3.8-27b',
-      dataset_slug: '10-5281__zenodo-20081895',
-      record_kind: 'harness_run',
-      paper_title: 'MistralBSM: Leveraging Mistral-7B for Vehicular Networks Misbehavior Detection (Hamhoum et al., arXiv:2407.18462)',
-      paper_id: '2407.18462',
-      dataset: 'VeReMi misbehavior classification',
-      metric: 'accuracy',
-      claimed: 0.96,
-      claim_quote: 'achieves 98% accuracy in binary classification and 96% in multiclass classification on a selected set of attacks from VeReMi dataset',
-      measured_accuracy: 0.1467,
-      measured_macro_f1: null,
-      sample_count: 300,
-      band: 'outside 5% band (lower)',
-      harness: 'deepagents 0.7.15 (langchain-ai, create_deep_agent) — the real package',
-      coding_model: 'qwen3.8:27b (local Ollama, RTX 4090)',
-      repairs_used: 'agent-managed',
-      scorer: 'agent program output cross-checked by independent sample-ID scorer (44/300 exact agreement)',
-      predictions_sha256: 'ab325d57642d403f906c50e99752616648fa2e18c27446facc8be188b89cc10c',
-      code_sha256: '257267718b409ca331de88b943215b0a6246f0fc076c008116a64a66c4c56558',
-      evidence_url: 'https://github.com/asaenko_ncstate/TeleCom/tree/34d53a00d49420cc8d4a1f492631dc5d66204ae4/reproductions/deepagents-real-mistralbsm-qwen3.8-27b',
-      status: 'complete',
-      note: 'Mistral-7B-v0.3 QLoRA (r=8, 1 epoch) on window-100 BSM sequences; no sender id in release data so windows are global send_time order (recorded deviation). Honest negative result: 1-epoch/1500-window fine-tune underfits.'
-    },
-    {
-      id: 'real-deepagents-veremi-qwen3.8-27b',
-      dataset_slug: '10-5281__zenodo-20081895',
-      record_kind: 'harness_run',
-      paper_title: 'VeReMi: A Dataset for Comparable Evaluation of Misbehavior Detection in VANETs (van der Heijden et al., arXiv:1804.06701)',
-      paper_id: '1804.06701',
-      dataset: 'VeReMi misbehavior classification',
-      metric: 'macro-F1',
-      claimed: null,
-      claim_quote: 'the acceptance range threshold and the simple speed check are complementary mechanisms that detect different attacks',
-      measured_accuracy: 0.9909,
-      measured_macro_f1: 0.9164,
-      sample_count: 5868941,
-      band: 'pattern match (no single-number paper claim)',
-      harness: 'deepagents 0.7.15 (langchain-ai, create_deep_agent) — the real package',
-      coding_model: 'qwen3.8:27b (local Ollama, RTX 4090)',
-      repairs_used: 'agent-managed',
-      scorer: 'trusted sample-ID-aligned scorer (accuracy + macro-F1), verified independently of the agent',
-      predictions_sha256: '62ea0ec296b461ab1a729b9d4318ea0592a6df8097f8f52efa282a93302127a2',
-      code_sha256: 'a7b4d7face3e992feab8bcd6dc718985344c622992356243cf987c3abb0c6f2d',
-      evidence_url: 'https://github.com/asaenko_ncstate/TeleCom/tree/2d21500cd8eb2b1e48a13e9e387d804f21c6fde4/reproductions/deepagents-real-veremi-qwen3.8-27b',
-      status: 'complete',
-      note: 'Trained on a stratified 1M-row sample (seed 42) of 27.4M train rows; full 5.9M validation scored. Per-attacker easy/hard pattern matches the paper (types 1/4 trivial, 2/8/16 hard). Full 393MB predictions retained on the worker; hash pinned here with a 1000-row sample in git.'
-    },
-    {
-      id: 'real-deepagents-radioml2016-10a-qwen3.8-27b',
-      dataset_slug: 'radioml-2016-10a',
-      record_kind: 'harness_run',
-      paper_title: "Convolutional Radio Modulation Recognition Networks (O'Shea et al., arXiv:1602.04105)",
-      paper_id: '1602.04105',
-      dataset: 'RadioML 2016.10A modulation classification',
-      metric: 'accuracy',
-      claimed: 0.874,
-      claim_quote: 'we achieve roughly a 87.4% classification accuracy across all signal to noise ratios on the test dataset',
-      measured_accuracy: 0.3981,
-      measured_macro_f1: 0.3598,
-      sample_count: 33000,
-      band: 'outside 5% band (lower)',
-      harness: 'deepagents 0.7.15 (langchain-ai, create_deep_agent) — the real package',
-      coding_model: 'qwen3.8:27b (local Ollama, RTX 4090)',
-      repairs_used: 'agent-managed',
-      scorer: 'trusted sample-ID-aligned scorer (accuracy + macro-F1), verified independently of the agent',
-      predictions_sha256: '1e02c998f27f9516293008aee59ab633af553a2ff938ad3f706ecfa729bd2a70',
-      code_sha256: '479a36665667bcaccef34afc02b4f349701777e5e0494a4ec2d6987ee5979921',
-      evidence_url: 'https://github.com/asaenko_ncstate/TeleCom/tree/b7c6d596e426014b242e545f24a88a6189bcd456/reproductions/deepagents-real-radioml-qwen3.8-27b',
-      status: 'complete',
-      note: 'Agent wrote train.py/stats.py/snr.py and all predictions; final report finalized by the operator from agent artifacts after stopping a redundant retrain loop. Beats the tree reference baseline (0.367) on the same split.'
-    },
-    {
-      id: 'harness-radioml2016-10a-qwen3.8-27b',
-      dataset_slug: 'radioml-2016-10a',
-      record_kind: 'harness_run',
-      paper_title: "Convolutional Radio Modulation Recognition Networks (O'Shea et al., arXiv:1602.04105)",
-      paper_id: '1602.04105',
-      dataset: 'RadioML 2016.10A modulation classification',
-      metric: 'accuracy',
-      claimed: 0.874,
-      claim_quote: 'we achieve roughly a 87.4% classification accuracy across all signal to noise ratios on the test dataset',
-      measured_accuracy: 0.31,
-      measured_macro_f1: 0.2361,
-      sample_count: 33000,
-      band: 'outside 5% band (lower)',
-      harness: 'deep_agents pattern (local executor telemlebench-deepagents-harness/1; not the deepagents package)',
-      coding_model: 'qwen3.8:27b (local Ollama, RTX 4090)',
-      repairs_used: 2,
-      scorer: 'trusted sample-ID-aligned scorer (accuracy + macro-F1)',
-      predictions_sha256: 'd4b117af47d443ba2ee1a99e31457a80d561d86e80c3aec850018d63a369ccad',
-      code_sha256: '96a305cbdae383ddddf8b6a1a4077285ba5783e75ea267245cf45d6f8b68eb72',
-      evidence_url: 'https://github.com/asaenko_ncstate/TeleCom/tree/98d1b07/reproductions/deepagents-radioml2016-10a-qwen3.8-27b',
-      status: 'complete',
-      note: 'Methodology replication on the release split (154k train / 33k validation); the paper split differs, so this is not a split-identical rerun. A run with the real deepagents package on the same model is in progress.'
-    },
-    {
-      id: 'cleanroom-radioml-dcn-bilstm-repaired-5fold',
-      dataset_slug: 'radioml-2016-10a',
-      record_kind: 'harness_run',
-      harness_track: 'clean-room repair',
-      paper_title: 'Automatic Modulation Recognition Based on a DCN-BiLSTM Network (Liu, Gao & Huang, Sensors 2021, doi:10.3390/s21051577)',
-      paper_id: '10.3390/s21051577',
-      dataset: 'RadioML 2016.10A modulation classification',
-      metric: 'accuracy',
-      claimed: 0.9,
-      claim_quote: 'when SNR is greater than 4 dB, the recognition accuracy of the proposed network is more than 90% under five trainings, covering the entire dataset',
-      measured_accuracy: 0.905,
-      measured_macro_f1: null,
-      sample_count: 15400,
-      band: 'meets the preregistered >=90% rule at all 7 SNRs (thinnest margin +0.14 pp at 6 dB)',
-      harness: 'supervised clean-room repair; frozen config, fresh 5-fold rerun, untouched test folds',
-      repairs_used: 1,
-      scorer: 'in-run test-fold scoring on untouched folds (not server-verified)',
-      status: 'complete',
-      note: 'Preregistered C1 (frozen 2026-10-08): five-fold mean accuracy >= 90% at each SNR 6-18 dB; per-SNR means 0.9014-0.9069. Evidence lives on the research server at isolation/2026-10-08-radioml-dcn-bilstm-cleanroom/phase-6-training-repaired/C1_EVALUATION.md (nextg-06, not a public URL). 15,400 test samples per fold across 5 folds.'
-    },
-    {
-      id: 'qwen-radioml-dcn-bilstm-codefix-5fold',
-      dataset_slug: 'radioml-2016-10a',
-      record_kind: 'harness_run',
-      harness_track: 'qwen code-fix',
-      paper_title: 'Automatic Modulation Recognition Based on a DCN-BiLSTM Network (Liu, Gao & Huang, Sensors 2021, doi:10.3390/s21051577)',
-      paper_id: '10.3390/s21051577',
-      dataset: 'RadioML 2016.10A modulation classification',
-      metric: 'accuracy',
-      claimed: 0.9,
-      claim_quote: 'when SNR is greater than 4 dB, the recognition accuracy of the proposed network is more than 90% under five trainings, covering the entire dataset',
-      measured_accuracy: 0.8997,
-      measured_macro_f1: null,
-      sample_count: 15400,
-      band: 'C1 mean 0.8997, 3.3e-5 below the 0.90 threshold; 3 of 7 SNRs >= 90% (marginal)',
-      harness: 'Qwen code-fix on frozen clean-room code (sole fix: per-sample input scaling in data.py)',
-      coding_model: 'Qwen 27b (per run snapshot names)',
-      repairs_used: 1,
-      scorer: 'in-run test-fold scoring on untouched folds (not server-verified)',
-      status: 'complete',
-      note: 'Genuine learning result, not a collapse artifact (val loss ~1.08 vs 2.398 pre-fix), but short of the threshold: frame as marginal, not a clean success. Evidence lives on the research server at isolation/2026-10-08-radioml-qwen-code-fix/QWEN_FINAL/FINAL_CV_RESULTS.md (nextg-06, not a public URL).'
-    }
-  ];
+  // Only reproductions that are part of the OWL paper are shown (Table 5
+  // baseline runs, read from data/owl/papers.json). Earlier open/harness runs
+  // outside the paper are intentionally not published.
+  var HARNESS_RUN_RECORDS = [];
 
   function catalogApi(path) {
     var parsed = new URL(path, 'https://catalog.local');
@@ -1296,7 +1155,8 @@
       optional('/catalog/coverage'),
       loadPublishedReleaseCatalog(),
       optional('/reproductions?limit=500'),
-      loadPublicBaselineCatalog()
+      loadPublicBaselineCatalog(),
+      loadOwlPapers()
     ]).then(function (values) {
       state.datasets = list(values[0]).map(normalizeDataset).filter(isPublicMl)
         .sort(function (left, right) {
@@ -1320,6 +1180,7 @@
         });
         state.verifiedReproductions = [];
       }
+      applyOwlReproductions(state.datasets, values[6]);
       state.baselineCatalogLoaded = values[5] !== null;
       if (state.baselineCatalogLoaded) {
         state.publicBaselines = applyPublicBaselines(state.datasets, values[5]);
@@ -1475,6 +1336,21 @@
       });
     }
     return owlPapersPromise;
+  }
+
+  // Datasets that ran through OWL: the slug of every paper with a reproduction
+  // in the OWL paper data (Table 5 baseline runs).
+  function applyOwlReproductions(datasets, map) {
+    var bySlug = {};
+    Object.keys(map || {}).forEach(function (id) {
+      var p = map[id];
+      if (p && p.reproduction && p.dataset && p.dataset.slug) {
+        bySlug[p.dataset.slug] = (bySlug[p.dataset.slug] || 0) + 1;
+      }
+    });
+    datasets.forEach(function (dataset) {
+      dataset.owlReproductions = bySlug[dataset.slug] || 0;
+    });
   }
 
   function owlPapersForSlug(map, slug) {
@@ -1891,7 +1767,9 @@
       '<div class="tml-card-top"><span class="tml-category">' + esc(category) + '</span></div>' +
       '<h3>' + esc(d.name) + '</h3><p class="tml-clamp2">' + esc(description) + '</p>' +
       '<div class="ow-card-origin">' + esc(d.origin === 'unknown' ? 'Origin not recorded' : d.origin) + '</div>' +
-      '<div class="ow-card-badges"><span>' + esc(availability) + '</span>' +
+      '<div class="ow-card-badges">' +
+      (d.owlReproductions ? '<span class="ow-badge-owl">Reproduced by OWL</span>' : '') +
+      '<span>' + esc(availability) + '</span>' +
       (d.baselineScore ? '<span>Baseline available</span>' : '') +
       (d.verifiedScore ? '<span>Verified reproduction available</span>' : '') +
       '</div><div class="ow-card-open">View dataset →</div></a>';
@@ -2048,7 +1926,9 @@
         (f.publication === 'all' ||
           (f.publication === 'released' ? isDownloadableDataset(d) : !isDownloadableDataset(d))) &&
         (f.papers === 'all' ||
-          (f.papers === 'linked' ? d.paperCount > 0 : d.paperCount === 0));
+          (f.papers === 'linked' ? d.paperCount > 0 : d.paperCount === 0)) &&
+        (f.reproduction === 'all' ||
+          (f.reproduction === 'owl' ? d.owlReproductions > 0 : !d.owlReproductions));
     });
   }
 
@@ -2124,6 +2004,7 @@
       '</div>' +
       '<div class="tml-filters" aria-label="Dataset filters">' +
         '<div class="field"><label for="filter-task">Research task</label><select id="filter-task" data-filter="task">' + filterOptions(unique([].concat.apply([], state.datasets.map(function(d){return d.tasks;}))), state.filters.task) + '</select></div>' +
+        '<div class="field"><label for="filter-reproduction">OWL reproduction</label><select id="filter-reproduction" data-filter="reproduction">' + choiceOptions([{value:'owl',label:'Reproduced by OWL'},{value:'none',label:'Not reproduced'}], state.filters.reproduction) + '</select></div>' +
         '<div class="field"><label for="filter-publication">Availability</label><select id="filter-publication" data-filter="publication">' + choiceOptions([{value:'released',label:'Download through OWL'},{value:'source-only',label:'No OWL release'}], state.filters.publication) + '</select></div>' +
       '</div><details class="ow-more-filters"><summary>More filters</summary><div class="tml-filters">' +
         '<div class="field"><label for="filter-origin">Data origin</label><select id="filter-origin" data-filter="origin">' + filterOptions(unique(state.datasets.map(function(d){return d.origin;})), state.filters.origin) + '</select></div>' +
@@ -2542,22 +2423,20 @@
           : statusBadge('reproduction', 'verified')) + '</td></tr>';
     });
     var n = entries.length;
-    var harnessRuns = (Array.isArray(detail.reproductions) ? detail.reproductions : []).filter(function (r) {
-      return !r.verified && r.recordKind === 'harness_run' && r.harnessMeasured != null;
+    // OWL reproductions come only from the paper's own runs (owlPapers rows
+    // below). A claim row for a paper OWL also covers is left to that row.
+    var owlIds = {};
+    owlPapers.forEach(function (op) {
+      if (op.arxiv_id) owlIds[op.arxiv_id] = true;
+      if (op.doi) owlIds[String(op.doi).toLowerCase()] = true;
     });
-    function harnessBest(paperId) {
-      var best = null;
-      var bestId = '';
-      var count = 0;
-      harnessRuns.forEach(function (r) {
-        if (paperId && r.title && r.title.indexOf(paperId) >= 0) {
-          count += 1;
-          if (best == null || r.harnessMeasured > best) { best = r.harnessMeasured; bestId = r.id; }
-        }
-      });
-      return count ? { value: best, runs: count, id: bestId } : null;
-    }
+    // OWL paper rows lead (reproduced first), then curated author claims.
+    owlPapers.sort(owlRowOrder).forEach(function (op) {
+      n += 1;
+      rows.push(owlScoreRow(op, n));
+    });
     claims.rows.forEach(function (claim) {
+      if (owlIds[claim.paperId] || owlIds[String(claim.paperId).toLowerCase()]) return;
       n += 1;
       // arXiv ids resolve to a catalog paper page; a DOI-only claim may have no
       // catalog record yet, so it links to the DOI instead of a dead page.
@@ -2565,24 +2444,15 @@
       var title = isArxiv
         ? '<a href="#/papers/' + encodeURIComponent(claim.paperId) + '">' + esc(claim.title) + '</a>'
         : '<a href="https://doi.org/' + esc(claim.paperId) + '" target="_blank" rel="noopener">' + esc(claim.title) + '</a>';
-      var ow = harnessBest(claim.paperId);
-      var verifiedCell = ow
-        ? '<a href="#/reproduction/' + encodeURIComponent(ow.id) + '"><strong>' + esc(ow.value.toFixed(4)) + '</strong></a>'
-        : '&mdash;';
-      var statusCell = ow
-        ? '<span class="tag-owl">Reproduced by OWL</span>'
-        : '<span class="tag-soon">Not reproduced yet</span>';
-      var context = claimRowMeta(claim) + (ow && ow.runs > 1 ? ' · best of ' + ow.runs + ' open runs' : '');
+      var verifiedCell = '&mdash;';
+      var statusCell = '<span class="tag-soon">Not reproduced yet</span>';
+      var context = claimRowMeta(claim);
       rows.push('<tr><td class="mono">' + n + '</td>' +
         '<td><strong>' + title + '</strong>' +
         '<div class="row-meta">' + context + '</div></td>' +
         '<td class="mono">' + esc(claim.claimed.toFixed(4)) + '</td>' +
         '<td class="mono">' + verifiedCell + '</td>' +
         '<td>' + statusCell + '</td></tr>');
-    });
-    owlPapers.sort(owlRowOrder).forEach(function (op) {
-      n += 1;
-      rows.push(owlScoreRow(op, n));
     });
     papers.forEach(function (p) {
       var display = paperDisplay(p);
@@ -2622,7 +2492,7 @@
       'Every verified score is computed by the trusted server against hidden test labels after sample-ID alignment. ' +
       'Author-reported numbers use the papers\u2019 own splits and are not comparable to server scores on this release. ' +
       'Blank means not yet reproduced here; it is not a verdict about the paper. ' +
-      'Open-run values are OWL\u2019s own code-open reproductions, not server-verified scores.</p></div>';
+      'OWL reproductions are the paper\u2019s baseline runs (Table 5).</p></div>';
   }
 
   var DETAIL_PAPERS_PAGE = 5;
